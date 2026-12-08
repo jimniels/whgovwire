@@ -15,6 +15,7 @@ export async function capture({ token, fetch: request = globalThis.fetch, now = 
   const api = `https://api.github.com/repos/${repository}`;
   const timestamp = now.toISOString();
   const prefix = `snapshots/whgovwire_html_${timestamp.slice(0, 10)}`;
+  const filenameTimestamp = timestamp.replaceAll(":", "-");
 
   const treeResponse = await request(`${api}/git/trees/${branch}?recursive=1`, { headers, signal });
   if (!treeResponse.ok) throw new Error(`GitHub archive listing failed: HTTP ${treeResponse.status}`);
@@ -31,7 +32,7 @@ export async function capture({ token, fetch: request = globalThis.fetch, now = 
     throw new Error("Source did not return the expected White House Wire HTML; nothing committed.");
   }
 
-  const path = `snapshots/whgovwire_html_${timestamp}.html`;
+  const path = `snapshots/whgovwire_html_${filenameTimestamp}.html`;
   const saved = await request(`${api}/contents/${encodeURI(path)}`, {
     method: "PUT", headers: { ...headers, "Content-Type": "application/json" }, signal,
     body: JSON.stringify({

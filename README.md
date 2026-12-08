@@ -44,10 +44,10 @@ an expired or revoked token makes captures fail.
 
 ## Archive and handoff
 
-Historical filenames retain their original timestamps. The fresh setup keeps
-snapshots through `whgovwire_html_2026-11-12T19:08:13.031Z.html` and removes later
-GitHub Action captures from the current tree. They remain recoverable in Git
-history. The previous GitHub Actions workflow is removed.
+Snapshot filenames use UTC timestamps with colons replaced by hyphens so they
+work on macOS: `whgovwire_html_2026-11-12T19-08-13.031Z.html`. The archive keeps
+the timestamp in its original ISO form when reporting dates. The previous
+GitHub Actions workflow is removed.
 
 Keep Val Town running until two successive Netlify scheduled captures succeed.
 Then import any missing Val Town captures after November 12, preserving their

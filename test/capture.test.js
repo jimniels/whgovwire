@@ -15,7 +15,7 @@ test("commits exact source bytes to main with timestamp, without deploying direc
   const body = JSON.parse(m.calls[2].options.body);
   assert.equal(Buffer.from(body.content, "base64").toString(), html);
   assert.equal(body.branch, "main");
-  assert.match(m.calls[2].url, /whgovwire_html_2026-11-20T19:08:12.399Z.html$/);
+  assert.match(m.calls[2].url, /whgovwire_html_2026-11-20T19-08-12.399Z.html$/);
   assert.equal(m.calls.length, 3);
 });
 test("rerun skips a day already in the archive", async () => {

@@ -30,9 +30,11 @@ test('keeps different query strings as different URLs', () => {
  const links=extractLinks('<main><h2><a href="https://example.com/a?x=1" target="_blank">One</a><a href="https://example.com/a?x=2" target="_blank">Two</a></h2></main>');
  assert.equal(links.length,2);
 });
-test('derives dates from both supported timestamp precisions and rejects unrecognized filenames', () => {
- assert.equal(snapshotDate('whgovwire_html_2026-11-12T19:08:13.031Z.html'),'2026-11-12T19:08:13.031Z');
- assert.equal(snapshotDate('whgovwire_html_2026-11-12T19:08:13Z.html'),'2026-11-12T19:08:13.000Z');
+test('derives dates from both filename timestamp formats and precisions, and rejects unrecognized filenames', () => {
+  assert.equal(snapshotDate('whgovwire_html_2026-11-12T19:08:13.031Z.html'),'2026-11-12T19:08:13.031Z');
+  assert.equal(snapshotDate('whgovwire_html_2026-11-12T19:08:13Z.html'),'2026-11-12T19:08:13.000Z');
+  assert.equal(snapshotDate('whgovwire_html_2026-11-12T19-08-13.031Z.html'),'2026-11-12T19:08:13.031Z');
+  assert.equal(snapshotDate('whgovwire_html_2026-11-12T19-08-13Z.html'),'2026-11-12T19:08:13.000Z');
  assert.throws(()=>snapshotDate('unrecognized.html'));
 });
 test('escapes source headlines and URLs in generated HTML', () => {
@@ -47,7 +49,7 @@ test('full pipeline orders files by timestamp and parses one record across captu
  const { default: buildArchive } = await import('../scripts/extract-links.js');
  const directory = await mkdtemp(join(tmpdir(), 'whgovwire-extraction-'));
  try {
-  await writeFile(join(directory,'whgovwire_html_2026-11-19T19:08:13Z.html'),'<main><h1><a href="https://example.com/story" target="_blank">Later</a></h1></main>');
+   await writeFile(join(directory,'whgovwire_html_2026-11-19T19-08-13Z.html'),'<main><h1><a href="https://example.com/story" target="_blank">Later</a></h1></main>');
   await writeFile(join(directory,'whgovwire_html_2026-11-18T19:08:13.031Z.html'),'<main><h2><a href="https://example.com/story" target="_blank">Earlier</a></h2></main>');
   await writeFile(join(directory,'whgovwire_html_2026-11-19T20:08:13Z.html'),'<main><h2><a href="https://example.com/story" target="_blank">Later again</a></h2></main>');
   const result = await buildArchive(directory);

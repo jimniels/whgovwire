@@ -6,14 +6,15 @@ import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 
 const snapshotsDirectory = new URL('../snapshots/', import.meta.url);
-const filenamePattern = /^whgovwire_html_(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)\.html$/;
+const filenamePattern = /^whgovwire_html_(\d{4}-\d{2}-\d{2}T\d{2})([:-])(\d{2})\2(\d{2})(\.\d+)?Z\.html$/;
 
 export function snapshotDate(filename) {
   const match = filename.match(filenamePattern);
-  if (!match || !Number.isFinite(Date.parse(match[1]))) {
+  const timestamp = match && `${match[1]}:${match[3]}:${match[4]}${match[5] ?? ''}Z`;
+  if (!timestamp || !Number.isFinite(Date.parse(timestamp))) {
     throw new Error(`Invalid snapshot filename: ${filename}`);
   }
-  return new Date(match[1]).toISOString();
+  return new Date(timestamp).toISOString();
 }
 
 export function extractLinks(html) {
