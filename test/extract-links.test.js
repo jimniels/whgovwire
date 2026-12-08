@@ -37,9 +37,9 @@ test('derives dates from both filename timestamp formats and precisions, and rej
   assert.equal(snapshotDate('whgovwire_html_2026-11-12T19-08-13Z.html'),'2026-11-12T19:08:13.000Z');
  assert.throws(()=>snapshotDate('unrecognized.html'));
 });
-test('escapes source headlines and URLs in generated HTML', () => {
- const html=renderIndex({links:[{url:'https://example.com/?a=1&b="x"',domain:'example.com',text:'<script>alert(1)</script>',firstSeen:'2026-11-19T19:08:00Z',lastSeen:'2026-11-19T19:08:00Z',snapshotCount:1,daysOnPage:1}],metrics:{snapshots:1,firstSnapshot:'2026-11-19T19:08:00Z',lastSnapshot:'2026-11-19T19:08:00Z'}});
- assert.ok(!html.includes('<script>')); assert.ok(html.includes('&lt;script&gt;')); assert.ok(html.includes('&amp;b=&quot;x&quot;'));
+test('escapes domains in generated HTML', () => {
+ const html=renderIndex({links:[{url:'https://example.com/story',domain:'<script>',text:'Headline',firstSeen:'2026-11-19T19:08:00Z',lastSeen:'2026-11-19T19:08:00Z',snapshotCount:1,daysOnPage:1}],metrics:{snapshots:1,firstSnapshot:'2026-11-19T19:08:00Z',lastSnapshot:'2026-11-19T19:08:00Z'}});
+ assert.ok(!html.includes('<script>')); assert.ok(html.includes('&lt;script&gt;'));
 });
 
 test('full pipeline orders files by timestamp and parses one record across captures', async () => {

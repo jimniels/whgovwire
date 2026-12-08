@@ -99,15 +99,11 @@ input bytes, extraction wall time, and peak process memory. Timing and memory
 are logged only, not embedded in the published data. See `BENCHMARK.md` for the
 initial measurements. `dist/` is generated and remains gitignored.
 
-## Summary tables
+## Homepage leaderboard
 
-The page ranks the top 20 links by `daysOnPage`: distinct UTC dates on which
-that exact URL appears. Multiple captures on the same day count once, missing
-dates do not count, and first-to-last span is not treated as continuous presence.
-This is observed presence, not article publication time. Extraction is restricted to links in main-content h1/h2 headings.
-
-The top 20 domains count unique destinations across the entire archive, rather
-than snapshot appearances. `youtu.be` is grouped under `youtube.com`; YouTube
-watch, shortened, live, shorts, and embed URLs with the same video ID count once
-in that summary, ignoring video query parameters. Other destination URLs use
-exact matching. Original URLs and domains remain unchanged in `index.json`.
+The homepage displays the top 20 domains by unique destinations across the
+entire archive, rather than snapshot appearances. `youtu.be` is grouped under
+`youtube.com`; YouTube watch, shortened, live, shorts, and embed URLs with the
+same video ID count once, ignoring video query parameters. Other destination
+URLs use exact matching. Original URLs and domains remain unchanged in
+`index.json`.
